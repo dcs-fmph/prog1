@@ -27,8 +27,8 @@ title: Druhý semestrálny test
 
   - Ak máte problémy so slovenčinou, môžeme vám na teste a skúške
     poskytnúť strojový preklad zadaní. Prípadný záujem nahláste do
-    pondelka 8.12. pomocou
-    [formulára](https://forms.office.com/Pages/ResponsePage.aspx?id=jUcxznpu50yGcKW51RiE-fk1X-AjVvpHm_pTPiHlkYlURjBHTFY3R0dNVktGWlExTjhYTksyNFZCNS4u).
+    štvrtka 3.12. pomocou
+    [formulára](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUcxznpu50yGcKW51RiE-fk1X-AjVvpHm_pTPiHlkYlURjBHTFY3R0dNVktGWlExTjhYTksyNFZCNS4u).
     Ak ste už formulár vyplnili pred prvým testom, nevypĺňajte ho
     znovu.
 
@@ -45,8 +45,8 @@ prvého testu a teoretických rozcvičiek, napríklad
 
 Vyskytne sa však aj nový typ príkladov, kde je úlohou napísať, ako bude
 na nejakom vstupe fungovať algoritmus alebo dátová štruktúra z
-prednášky. Nižšie sú ukážky takýchto príkladov. Svoje odpovede si
-môžete skontrolovať na spodku stránky.
+prednášky. [Nižšie](#uk%C3%A1%C5%BEkov%C3%A9-pr%C3%ADklady-z-algoritmov) sú ukážky takýchto príkladov. Svoje odpovede si
+môžete skontrolovať na [spodku stránky](#vzorov%C3%A9-rie%C5%A1enia-uk%C3%A1%C5%BEkov%C3%BDch-pr%C3%ADkladov).
 
 ## Sylabus
 
@@ -54,7 +54,7 @@ Hrubým sú nové časti oproti prvému testu
 
 - Typy premenných `int`, `double`, `bool`, `char`, základné operátory +, -, *, /, %, <, >, <=, >=, ==, !=, &&, \|\|, !
 - Polia, `struct`
-- Reťazec ako pole `char`-ov ukončené nulovým znakom, knižnica `\<cstring\>`, funkcie `strlen`, `strcpy`, `strcat`, `strcmp`
+- Reťazec ako pole `char`-ov ukončené nulovým znakom, knižnica `<cstring>`, funkcie `strlen`, `strcpy`, `strcat`, `strcmp`
 - **Smerníky a 2D polia, alokácia/dealokácia pomocou `new`, `delete` a `delete[]`**
 - Podmienky `if`, `else`, `switch`, `case`
 - Cykly `for`, `while`, príkaz `break`
@@ -74,8 +74,8 @@ Na teste nebude:
 - Detaily formátovania výstupu v `printf`, ako napr. počet desatinných miest, zarovnanie a pod.
 - Práca so súbormi, funkcie ako `getc`, `fgets` a pod.
 - Knižnica `SVGdraw` a fraktály
-- Knižnice z C++ ako `vector`, `string`, použitie `cin`, `cout`
-- Funkcie `malloc` a `free` môžete použiť vo vašom kóde, ale postačí ak sa zapamätáte prácu s `new`, `delete`, `delete[]`
+- Knižnice z C++ ako `vector`, `string`, `algorithm`, `iostream` (použitie `cin`, `cout`)
+- Funkcie `malloc` a `free` môžete použiť vo vašom kóde, ale postačí ak si zapamätáte prácu s `new`, `delete`, `delete[]`
 
 
 Môžete si pozrieť aj [ukážkový test pre
@@ -83,7 +83,7 @@ pokročilých](../files/Pisomka-pokrocili2020.pdf), ktorý má
 podobné typy príkladov ako semestrálny test.
 
 
-## Ukážkové príklady z algoritmov na druhý semestrálny test
+## Ukážkové príklady z algoritmov
 
 Príklady podobné na príklady 7, 8, 9 nižšie na riadnom termíne testu
 nebudú, môžu sa však vyskytnúť na opravnom termíne.
@@ -92,8 +92,8 @@ nebudú, môžu sa však vyskytnúť na opravnom termíne.
 pomocou spájaných zoznamov, ak hašovacia funkcia je \|k\| mod 5 a
 vkladáme prvky 13, -2, 0, 8, 10, 17?
 
-**Príklad 2:** Máme zásobník s a rad q, pričom obidve štruktúry
-uchovávajú dáta typu char. Aký bude ich obsah po nasledujúcej
+**Príklad 2:** Máme zásobník `s` a rad `q`, pričom obidve štruktúry
+uchovávajú dáta typu `char`. Aký bude ich obsah po nasledujúcej
 postupnosti príkazov?
 
 ```cpp
@@ -109,7 +109,7 @@ push(s, dequeue(q));
 ```
 
 **Príklad 3:** Strom nižšie má v každom uzle uložené jedno písmeno
-(dáta typu char). V akom poradí budú vypísané jednotlivé písmená, ak
+(dáta typu `char`). V akom poradí budú vypísané jednotlivé písmená, ak
 použijeme inorder, preorder a postorder prehľadávanie?
 
 ``` 
@@ -144,14 +144,14 @@ začneme spracovávať znamienko +?
 dostaneme, ak do prázdneho stromu postupne vkladáme záznamy s kľúčmi
 3, 4, 1, 2, 5, 6 (v tomto poradí).
 
-
 **Príklad 9:** Nakreslite prefixový strom s abecedou {a,b}, do ktorého
 sme vložili reťazce `aba`, `aaab`, `baa`, `bab`, `ba`. Vrcholy, ktoré
 zodpovedajú niektorému reťazcu zo vstupu, zvýraznite dvojitým krúžkom.
 
-## Vzorové riešenia ukážkových príkladov na semestrálny test
+## Vzorové riešenia ukážkových príkladov
 
-**Príklad 1:** Pre každý index tabuľky 0,...,4 uvádzame zoznam prvkov, ktoré sa do neho zahašujú. Tieto budú pospájané v zozname v uvedenom poradí.
+**Príklad 1:** Pre každý index tabuľky 0,...,4 uvádzame zoznam prvkov,
+ktoré sa do neho zahašujú. Tieto budú pospájané v zozname v uvedenom poradí.
 
     0: 10, 0
     1:

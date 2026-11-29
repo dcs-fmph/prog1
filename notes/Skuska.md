@@ -11,10 +11,12 @@ Odporúčame tiež si preštudovať **[pravidlá predmetu](./Pravidla.md)**.
 
 Termíny skúšok
 
-  - Piatok 19.12. 13:10 (predtermín)
-  - Štvrtok 22.1. 13:00
-  - Štvrtok 29.1. 13:00, hlavne 1. opravný termín
-  - Štvrtok 12.2. 13:00, hlavne 2. opravný termín
+  - Piatok 18.12. 13:10 (predtermín)
+  - Štvrtok 21.1. 13:00
+  - Štvrtok 28.1. 13:00, hlavne 1. opravný termín
+  - Štvrtok 11.2. 13:00, hlavne 2. opravný termín
+
+Predtermín je určený hlavne pre študentov, ktorým tento predmet nerobí problémy.
 
 Ak zistíte konflikt našej skúšky s hromadnou skúškou alebo písomkou
 iného predmetu, dajte nám vedieť čím skôr. Na poslednú chvíľu už
@@ -22,7 +24,7 @@ nedokážeme nájsť riešenie. Trvanie skúšky je 2,5 hodiny.
 
 Prihlasovanie
 
-  - Prihlasovanie je v AIS2/Votr otvorené od pondelka 1.12. 19:00
+  - Prihlasovanie je v AIS2/Votr otvorené od pondelka 30.11. 19:00
   - Na termín sa prihlasujte / odhlasujte najneskôr 24 hodín pred
     začiatkom termínu.
   - Na skúšku môžete ísť iba ak ste úspešne absolvovali semestrálny test
@@ -33,19 +35,12 @@ Prihlasovanie
 Špeciálne pravidlá pre predtermín
 
   - Ak sa zúčastňujete predtermínu, body za tréningové príklady môžete
-    dostať iba ak ich vyriešite do 19.12. 11:30 (toto neplatí, ak po
+    dostať iba ak ich vyriešite do 18.12. 11:30 (toto neplatí, ak po
     predtermíne ešte idete na opravný termín skúšky).
-
-<!-- end list -->
-
-  - Ak máte problémy so slovenčinou, môžeme vám na teste a skúške
-    poskytnúť strojový preklad zadaní.
-      - Záujem je potrebné záujem do 8.12., bolo spomínané pred obidvoma
-        testami
 
 ## Praktická skúška
 
-  - 2.5 hodiny práca pri počítači v halách H3, H6, prípadne F1-248
+  - 2.5 hodiny práca pri počítači v halách H3, H6, prípadne iných počítačových učebniach.
   - Počas skúšky vám nebudeme pomáhať hľadať chyby vo vašom programe.
     Môžete sa však spýtať na nejasnosti v zadaní. Dajte nám tiež
     vedieť v prípade technických problémov alebo ak si myslíte, že v
@@ -53,8 +48,9 @@ Prihlasovanie
 
 Ďalšie detaily
 
-  - Nebudeme používať SVGdraw
-  - Môžete používať aj črty C/C++, ktoré sme nebrali. Používajte len
+  - Bude zapnutý kompilátor C++.
+  - Nebudeme používať SVGdraw.
+  - Môžete používať aj črty C++, ktoré sme nebrali. Používajte len
     štandardné súčasti jazyka. Vaše programy by mali fungovať na
     testovači bez zvláštnych nastavení kompilátora a pod.
   - Odporúčame používať iba tie časti jazyka, s ktorými máte dostatočné
@@ -66,11 +62,11 @@ Prihlasovanie
     stránke.
   - Budete používať špeciálne skúškové konto, takže nebudete mať k
     dispozícii žiadne svoje súbory alebo nastavenia.
-  - Môžete použiť Kate, valgrind, ale aj iné nástroje, ktoré bežia v
-    Linuxe v učebniach a nepotrebujú internet. Prípadné problémy s
-    použitím iného softvéru vám však nebudeme pomáhať riešiť.
-      - Nemôžete použiť online prostredia.
-      - VS Code nemá pluginy
+  - Môžete použiť internetový prehliadač na prístup k testovaču,
+    základné nástroje na prácu so súbormi (grafický
+    prehliadač súborov, príkazy príkazového riadku),
+    editor Kate, kompilátor a spúšťanie programov na príkazovom riadku,
+    valgrind, prípadne debugger gdb.
   - Môžete použiť pero alebo ceruzku na robenie poznámok (odporúčame).
   - Prineste si aj preukaz študenta.
   - Zakázané sú akékoľvek ďalšie pomôcky (mobily a elektronické
@@ -94,7 +90,8 @@ Na skúške budete riešiť dva príklady za rovnaký počet bodov
     spracovať ich a vypísať výsledok.
   - V tomto príklade môžete použiť ľubovoľný postup.
   - Budú však zakázané polia pevných veľkostí. Polia alokujte dynamicky
-    cez `new`, alebo použite štruktúry, ktoré menia veľkosť podľa
+    cez `new` prípadne `malloc`,
+    alebo použite štruktúry, ktoré menia veľkosť podľa
     potreby (napr. `string`, `vector`). Alokovanú pamäť odalokujte.
   - Predtým ako začnete programovať, si poriadne rozmyslite, aké dátové
     štruktúry (polia, matice, struct-y a pod.) chcete v programe
@@ -172,4 +169,3 @@ vám musí prejsť všetky testy na testovači**
   - Ak sa zo závažných dôvodov (napr. zdravotných, alebo konflikt s inou
     skúškou) nemôžete zúčastniť termínu skúšky alebo písomky, dajte o
     tom vyučujúcim vedieť čím skôr.
-
