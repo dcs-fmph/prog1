@@ -12,7 +12,7 @@ title: Druhý semestrálny test
     posluchárni F2 v trvaní 45 minút.
   - Z obidvoch testov spolu treba získať aspoň 50% bodov, inak známka
     Fx.
-  - Opravný termín obidvoch testov bude pondelok 18.1.2027 doobeda.
+  - Opravný termín obidvoch testov bude pondelok 18.1.2027 o 10:00 v F1.
   - Prineste si písacie potreby a preukaz študenta.
   - Rozsadenie bude na dverách posluchárne. Príďte niekoľko minút vopred a čakajte, kým vás pustíme do miestnosti.
   - Vlastné papiere ani žiadne ďalšie pomôcky nie sú povolené. Mobily,

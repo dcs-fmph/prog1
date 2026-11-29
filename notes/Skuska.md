@@ -16,6 +16,8 @@ Termíny skúšok
   - Štvrtok 28.1. 13:00, hlavne 1. opravný termín
   - Štvrtok 11.2. 13:00, hlavne 2. opravný termín
 
+Okrem toho opravný test bude pondelok 18.1.2027 o 10:00 v F1.
+
 Predtermín je určený hlavne pre študentov, ktorým tento predmet nerobí problémy.
 
 Ak zistíte konflikt našej skúšky s hromadnou skúškou alebo písomkou
@@ -61,12 +63,12 @@ Prihlasovanie
   - Bude k dispozícii kópia poznámok z predmetu, ktoré vidíte na tejto
     stránke.
   - Budete používať špeciálne skúškové konto, takže nebudete mať k
-    dispozícii žiadne svoje súbory alebo nastavenia.
+    dispozícii žiadne svoje súbory alebo nastavenia.    
   - Môžete použiť internetový prehliadač na prístup k testovaču,
-    základné nástroje na prácu so súbormi (grafický
-    prehliadač súborov, príkazy príkazového riadku),
-    editor Kate, kompilátor a spúšťanie programov na príkazovom riadku,
-    valgrind, prípadne debugger gdb.
+    základné nástroje na prácu so súbormi (grafický prehliadač
+    súborov, príkazy príkazového riadku), editor Kate (prípadne vim,
+    nano), kompilátor g++, spúšťanie programov na príkazovom riadku,
+    valgrind, prípadne aj debugger gdb.    
   - Môžete použiť pero alebo ceruzku na robenie poznámok (odporúčame).
   - Prineste si aj preukaz študenta.
   - Zakázané sú akékoľvek ďalšie pomôcky (mobily a elektronické
