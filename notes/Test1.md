@@ -1,5 +1,5 @@
 ---
-title: Zimný semester, prvý semestrálny test
+title: Prvý semestrálny test
 ---
 
 * TOC
