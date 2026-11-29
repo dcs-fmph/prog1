@@ -6,6 +6,8 @@ title: Druhý semestrálny test
 {:toc}
 
 {% if true %}
+## Pravidlá
+
   - Druhý semestrálny test sa bude konať v pondelok **7.12. o 14:50** v
     posluchárni F2 v trvaní 45 minút.
   - Z obidvoch testov spolu treba získať aspoň 50% bodov, inak známka
@@ -29,6 +31,8 @@ title: Druhý semestrálny test
     [formulára](https://forms.office.com/Pages/ResponsePage.aspx?id=jUcxznpu50yGcKW51RiE-fk1X-AjVvpHm_pTPiHlkYlURjBHTFY3R0dNVktGWlExTjhYTksyNFZCNS4u).
     Ak ste už formulár vyplnili pred prvým testom, nevypĺňajte ho
     znovu.
+
+{% endif %}
 
 ## Typy príkladov
 
@@ -58,7 +62,7 @@ Hrubým sú nové časti oproti prvému testu
 - **Odovzdávanie parametra referenciou v C++**
 - Základy vstupu a výstupu cez `printf`, `scanf` s `%d`, `%lf` resp. `%f`, `%c`, `%s`
 - Rekurzia a **prehľadávanie s návratom**
-- Základné aj **rekurzívne** triedenia, binárne vyhľadávanie, Euklidov algoritmus, Eratostenovo sito, výpočet faktoriálu a Fibonacciho čísla, **dynamická množina, hašovanie, zásobník a rad, vyfarbovanie súvislých oblastí, binárne stromy, aritmetické výrazy reprezentované ako strom alebo v infixovej, prefixovej a postfixovej notácii**
+- Základné aj **rekurzívne** triedenia, binárne vyhľadávanie, Euklidov algoritmus, Eratostenovo sito, výpočet faktoriálu a Fibonacciho čísla, **dynamická množina, hašovanie, spájané zoznamy, zásobník a rad, vyfarbovanie súvislých oblastí, binárne stromy, aritmetické výrazy reprezentované ako strom alebo v infixovej, prefixovej a postfixovej notácii**
 
 Na riadnom teste nebude, ale môže byť na opravnom:
 
