@@ -1,0 +1,21 @@
+command tokenize
+ tokens: [op (] [val 65] [op -] [val 3] [op *] [val 5] [op )] [op /] [op (] [val 2] [op +] [val 3] [op )]
+command tokenize
+ tokens: [val 4] [op *] [op ~] [op (] [val 1] [op +] [val 2] [op )]
+command infix
+ infix: ( 65 - 3 * 5 ) / ( 2 + 3 )
+ postfix: 65 3 5 * - 2 3 + /
+ value of postfix: 10
+ value of infix: 10
+command infix
+ infix: 4 * ~ ( 1 + 2 )
+ postfix: 4 1 2 + ~ *
+ value of postfix: -12
+ value of infix: -12
+command postfix
+ postfix: 65 3 5 * - 2 3 + /
+ value: 10
+command postfix
+ postfix: 4 1 2 + ~ *
+ value: -12
+command end

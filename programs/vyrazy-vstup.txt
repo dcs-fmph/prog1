@@ -1,0 +1,7 @@
+tokenize (65 - 3 * 5)/(2 + 3)
+tokenize 4 * ~(1+2)
+infix (65 - 3 * 5)/(2 + 3)
+infix 4 * -(1+2)
+postfix 65 3 5 * - 2 3 + /
+postfix 4 1 2 + ~ * 
+end

@@ -1,3 +1,13 @@
+/** Program s aritmetickými výrazmi z prednášky 21.
+ *
+ * Program načítava a vykonáva postupnosť príkazov
+ * tokenize, postfix, infix a end.
+ * Príkaz tokenize tokenizuje a vypíše vstupný výraz.
+ * Príkaz postfix načíta výraz v postfixovom formáte a vypíše jeho hodnotu.
+ * Príkaz infix načíta výraz v infixovom formáte, upraví v ňom unárne - na ~.
+ * prevedie ho do postfixového formátu, vyhodnotí postfixový výraz a naopokon
+ * vyhodnotí aj priamo infixovú formu výrazu.  */
+
 #include <cstdio>
 #include <cctype>
 #include <cassert>
@@ -12,7 +22,7 @@ struct token {
 };
 
 /** Funkcia vypíše postupnosť tokenov, každý v hranatých zátvorkách. */
-void printTokens(const std::vector<token> & tokens) {
+void printTokens(const std::vector<token> &tokens) {
     for (int i = 0; i < (int)tokens.size(); i++) {
         if (tokens[i].op == ' ') {
             std::printf(" [val %g]", tokens[i].val);
@@ -24,7 +34,7 @@ void printTokens(const std::vector<token> & tokens) {
 }
 
 /** Funkcia vypíše postupnosť tokenov ako aritmetický výraz. */
-void printTokenExpression(const std::vector<token> & tokens) {
+void printTokenExpression(const std::vector<token> &tokens) {
     for (int i = 0; i < (int)tokens.size(); i++) {
         if (tokens[i].op == ' ') {
             std::printf(" %g", tokens[i].val);
@@ -36,19 +46,20 @@ void printTokenExpression(const std::vector<token> & tokens) {
 }
 
 /** Funkcia konvertuje výraz z reťazca na postupnosť tokenov. */
-void tokenize(char * str, std::vector<token> & tokens) {
+void tokenize(char *str, std::vector<token> &tokens) {
     tokens.clear();  // inicializujeme prázdnu postupnosť
 
     int strPos = 0;  // pozícia v rámci reťazca
     while (str[strPos] != 0) {  // kým nie sme na konci str
-        if (isspace(str[strPos])) {  // preskakujeme biele znaky
+        if (std::isspace(str[strPos])) {  // preskakujeme biele znaky
             strPos++;
-        } else if (isdigit(str[strPos]) || str[strPos] == '.') {
+        } else if (std::isdigit(str[strPos]) || str[strPos] == '.') {
             // keď nájdeme cifru alebo bodku (začiatok čísla)
             double val;
             int skip;
-            // načítame toto číslo pomocou sscanf, do skip uložíme počet znakov čísla
-            sscanf(&(str[strPos]), "%lf%n", &val, &skip);
+            // načítame toto číslo pomocou sscanf, 
+            // do skip uložíme počet znakov čísla
+            std::sscanf(&(str[strPos]), "%lf%n", &val, &skip);
             // vytvoríme a uložíme token
             token newToken = {' ', val};
             tokens.push_back(newToken);
@@ -56,7 +67,7 @@ void tokenize(char * str, std::vector<token> & tokens) {
             strPos += skip;
         } else {
             // spracovanie zátvoriek alebo operátora
-            assert(strchr("+-/*()~", str[strPos]) != NULL);
+            assert(std::strchr("+-/*()~", str[strPos]) != NULL);
             // vytvoríme a uložíme token
             token newToken = {str[strPos], 0};
             tokens.push_back(newToken);
@@ -65,31 +76,50 @@ void tokenize(char * str, std::vector<token> & tokens) {
     }
 }
 
-/** Funkcia aplikuje operátor uložený v opToken na čísla
-* uložené v num1 a num2, výsledok uloží ako číslo do result.
-* Unárny operátor sa aplikuje iba na num1. */
-double applyOp(char op, double num1, double num2) {
-    switch (op) {
-    case '~':
-        return -num1;
-    case '+':
-        return num1 + num2;
-    case '-':
-        return num1 - num2;
-    case '*':
-        return num1 * num2;
-    case '/':
-        return num1 / num2;
-    default: // iné operátory nepovoľujeme.
-        assert(false);
+/** Pomocná funkcia, ktorá zo zásobníka čísel 
+ * podľa potreby vyberie jedno alebo dve čísla, 
+ * aplikuje na nich operátor op a výsledok uloží na zásobník. */
+void processOp(std::stack<double> &numberStack, char op) {
+    if (op == '~') {
+        // unarny operátor, budeme vyberať iba 1 číslo
+        double num = numberStack.top();
+        numberStack.pop();
+        numberStack.push(-num);
+    } else {
+        // binárny operátor, budeme vyberať 2 čísla
+        double num1, num2, result;
+        num2 = numberStack.top();
+        numberStack.pop();
+        num1 = numberStack.top();
+        numberStack.pop();
+        // na operandy aplikujeme operátor
+        switch (op) {
+        case '+':
+            result = num1 + num2;
+            break;
+        case '-':
+            result = num1 - num2;
+            break;
+        case '*':
+            result = num1 * num2;
+            break;
+        case '/':
+            result = num1 / num2;
+            break;
+        default: // iné operátory nepovoľujeme.
+            assert(false);
+        }
+
+        // výsledné číslo uložíme na zásobník
+        numberStack.push(result);
     }
 }
 
 /** Funkcia vyhodnotí a vráti hodnotou výrazu v postfixovom tvare. */
-double evaluatePostfix(const std::vector<token> & tokens) {
+double evaluatePostfix(const std::vector<token> &tokens) {
     // zásobník, do ktorého ukladáme čísla
     std::stack<double> numberStack;
-    
+
     for (int i = 0; i < (int)tokens.size(); i++) {
         // aktuálny token zo vstupu
         token curToken = tokens[i];
@@ -97,22 +127,10 @@ double evaluatePostfix(const std::vector<token> & tokens) {
             // čísla rovno ukladáme na zásobník
             numberStack.push(curToken.val);
         } else {
-            // spracovanie operátora
-            double num1, num2;
-            // najskôr vyberieme 1 alebo 2 čísla zo zásobníka
-            if (curToken.op == '~') {
-                num1 = numberStack.top();
-                numberStack.pop();
-            } else {
-                num2 = numberStack.top();
-                numberStack.pop();
-                num1 = numberStack.top();
-                numberStack.pop();
-            }
-            // na operandy aplikujeme operátor
-            double result = applyOp(curToken.op, num1, num2);
-            // výsledné číslo uložíme na zásobník
-            numberStack.push(result);
+            // spracovanie operátora:
+            // vyberieme čísla zo zásobníka, 
+            // aplikujeme operátor a výsledok uložíme na zásobník
+            processOp(numberStack, curToken.op);
         }
     }
     // zo zásobníka vyberieme výsledné číslo
@@ -135,7 +153,7 @@ int priority(char op, bool right) {
 }
 
 /** Skonvertuje infixový výraz infix do postfixovej formy */
-void infixToPostfix(const std::vector<token> & infix, std::vector<token> & postfix) {
+void infixToPostfix(const std::vector<token> &infix, std::vector<token> &postfix) {
     // inicializuje výslednú postupnosť tokenov
     postfix.clear();
 
@@ -185,29 +203,9 @@ void infixToPostfix(const std::vector<token> & infix, std::vector<token> & postf
     }
 }
 
-/** Pomocná funkcia, ktorá zo zásobníka vyberie
-* jedno alebo dve čísla, aplikuje na nich operátor a výsledok uloží na zásobník. */
-void processOp(std::stack<double> & numberStack, char op) {
-    double num1, num2, result;
-    // najskôr vyberieme 1 alebo 2 čísla zo zásobníka
-    if (op == '~') {
-        num1 = numberStack.top();
-        numberStack.pop();
-    } else {
-        num2 = numberStack.top();
-        numberStack.pop();
-        num1 = numberStack.top();
-        numberStack.pop();
-    }
-    // na operandy aplikujeme operátor
-    result = applyOp(op, num1, num2);
-    // výsledné číslo uložíme na zásobník
-    numberStack.push(result);
-}
-
 /** Spočíta hodnotu výrau v infixovej forme,
  * kombinuje infixToPostfix a evaluatePostfix */
-double evaluateInfix(const std::vector<token> & infix) {
+double evaluateInfix(const std::vector<token> &infix) {
     // zásobník, do ktorého ukladáme čísla
     std::stack<double> numberStack;
 
@@ -255,7 +253,7 @@ double evaluateInfix(const std::vector<token> & infix) {
     assert(opStack.top() == '#');
     opStack.pop();  // odstránime #
     assert(opStack.empty());  // zásobník operátorov musí byť prázdny
-    
+
     // zo zásobníka vyberieme výsledné číslo
     double result = numberStack.top();
     numberStack.pop();
@@ -271,7 +269,7 @@ bool isOperand(token curToken) {
 }
 
 /** Funkcia, ktorá v infixovom výraze zmení unárne mínus na ~ */
-void fixUnaryMinus(std::vector<token> & infix) {
+void fixUnaryMinus(std::vector<token> &infix) {
     for (int i = 0; i < (int)infix.size(); i++) {
         if (infix[i].op == '-'
                 && (i == 0 || !isOperand(infix[i - 1]))) {
@@ -280,49 +278,46 @@ void fixUnaryMinus(std::vector<token> & infix) {
     }
 }
 
-/** Hlavný program načítava a vykonáva postupnosť príkazov tokenize, postfix, infix a end.
- * Príkaz tokenize tokenizuje a vypíše vstupný výraz.
- * Príkaz postfix načíta výraz v postfixovom formáte a vypíše jeho hodnotu.
- * Príkaz infix načíta výraz v infixovom formáte, upraví v ňom unárne - na ~.
- * prevedie ho do postfixového formátu, vyhodnotí postfixový výraz a naopokon
- * vyhodnotí aj priamo infixovú formu výrazu.  */
 int main() {
     const int maxLine = 100;
     char command[maxLine];
     char expression[maxLine];
 
     while (true) {
-        int ret = scanf("%s", command);
+        int ret = std::scanf("%20s", command);
+        std::printf("command %s\n", command);
         if (ret < 1 || strcmp(command, "end") == 0) {
             break;
         } else if (strcmp(command, "tokenize") == 0) {
             fgets(expression, maxLine, stdin);
             std::vector<token> tokens;
             tokenize(expression, tokens);
-            printf(" tokens:");
+            std::printf(" tokens:");
             printTokens(tokens);
         } else if (strcmp(command, "postfix") == 0) {
             fgets(expression, maxLine, stdin);
             std::vector<token> postfix;
             tokenize(expression, postfix);
+            std::printf(" postfix:");
+            printTokenExpression(postfix);
             double value = evaluatePostfix(postfix);
-            printf(" value: %g\n", value);
+            std::printf(" value: %g\n", value);
         }
         if (strcmp(command, "infix") == 0) {
             fgets(expression, maxLine, stdin);
             std::vector<token> infix;
             tokenize(expression, infix);
             fixUnaryMinus(infix);
-            printf(" infix:");
+            std::printf(" infix:");
             printTokenExpression(infix);
             std::vector<token> postfix;
             infixToPostfix(infix, postfix);
-            printf(" postfix:");
+            std::printf(" postfix:");
             printTokenExpression(postfix);
             double value = evaluatePostfix(postfix);
-            printf(" value of postfix: %g\n", value);
+            std::printf(" value of postfix: %g\n", value);
             double value2 = evaluateInfix(infix);
-            printf(" value of infix: %g\n", value2);
+            std::printf(" value of infix: %g\n", value2);
         }
     }
 }

@@ -76,7 +76,7 @@ void destroyTree(treeNode *root) {
 
 /* Spočíta výšku podstromu s koreňom * root.
  * Pre root == NULL vráti -1. */
-int height(treeNode * root) {
+int height(treeNode *root) {
     if (root == NULL) {
         return -1;
     }
