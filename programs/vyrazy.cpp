@@ -57,7 +57,7 @@ void tokenize(char *str, std::vector<token> &tokens) {
             // keď nájdeme cifru alebo bodku (začiatok čísla)
             double val;
             int skip;
-            // načítame toto číslo pomocou sscanf, 
+            // načítame toto číslo pomocou sscanf,
             // do skip uložíme počet znakov čísla
             std::sscanf(&(str[strPos]), "%lf%n", &val, &skip);
             // vytvoríme a uložíme token
@@ -76,8 +76,8 @@ void tokenize(char *str, std::vector<token> &tokens) {
     }
 }
 
-/** Pomocná funkcia, ktorá zo zásobníka čísel 
- * podľa potreby vyberie jedno alebo dve čísla, 
+/** Pomocná funkcia, ktorá zo zásobníka čísel
+ * podľa potreby vyberie jedno alebo dve čísla,
  * aplikuje na nich operátor op a výsledok uloží na zásobník. */
 void processOp(std::stack<double> &numberStack, char op) {
     if (op == '~') {
@@ -87,24 +87,24 @@ void processOp(std::stack<double> &numberStack, char op) {
         numberStack.push(-num);
     } else {
         // binárny operátor, budeme vyberať 2 čísla
-        double num1, num2, result;
-        num2 = numberStack.top();
+        double numLeft, numRight, result;
+        numRight = numberStack.top();
         numberStack.pop();
-        num1 = numberStack.top();
+        numLeft = numberStack.top();
         numberStack.pop();
         // na operandy aplikujeme operátor
         switch (op) {
         case '+':
-            result = num1 + num2;
+            result = numLeft + numRight;
             break;
         case '-':
-            result = num1 - num2;
+            result = numLeft - numRight;
             break;
         case '*':
-            result = num1 * num2;
+            result = numLeft * numRight;
             break;
         case '/':
-            result = num1 / num2;
+            result = numLeft / numRight;
             break;
         default: // iné operátory nepovoľujeme.
             assert(false);
@@ -128,7 +128,7 @@ double evaluatePostfix(const std::vector<token> &tokens) {
             numberStack.push(curToken.val);
         } else {
             // spracovanie operátora:
-            // vyberieme čísla zo zásobníka, 
+            // vyberieme čísla zo zásobníka,
             // aplikujeme operátor a výsledok uložíme na zásobník
             processOp(numberStack, curToken.op);
         }
@@ -142,7 +142,8 @@ double evaluatePostfix(const std::vector<token> &tokens) {
 }
 
 /** Pomocná funkcia, ktorá vráti prioritu operátora.
-* Argument right určuje, či ide o pravý z dvoch porovnávaných operátorov */
+ * Argument right určuje, či ide o pravý z dvoch
+ * porovnávaných operátorov */
 int priority(char op, bool right) {
     if (op == '#' || op == '(') return 0;
     if (op == '-' || op == '+') return 1;
@@ -153,7 +154,8 @@ int priority(char op, bool right) {
 }
 
 /** Skonvertuje infixový výraz infix do postfixovej formy */
-void infixToPostfix(const std::vector<token> &infix, std::vector<token> &postfix) {
+void infixToPostfix(const std::vector<token> &infix,
+		    std::vector<token> &postfix) {
     // inicializuje výslednú postupnosť tokenov
     postfix.clear();
 
@@ -183,7 +185,7 @@ void infixToPostfix(const std::vector<token> &infix, std::vector<token> &postfix
             opStack.pop();  // odstránime ľavú zátvorku
         } else {
             // spracovanie operátora:
-            // na výstup pridáme zo zásobníka operátory s vyššou prioritou
+            // vypíšeme operátory s vyššou prioritou zo zásobníka
             int p = priority(curToken.op, true);
             while (priority(opStack.top(), false) >= p) {
                 token popped = {opStack.top(), 0};
@@ -234,7 +236,7 @@ double evaluateInfix(const std::vector<token> &infix) {
             opStack.pop();  // odstránime ľavú zátvorku
         } else {
             // spracovanie operátora:
-            // spracujeme zo zásobníka operátory s vyššou prioritou
+            // spracujeme operátory s vyššou prioritou zo zásobníka
             int p = priority(curToken.op, true);
             while (priority(opStack.top(), false) >= p) {
                 processOp(numberStack, opStack.top());

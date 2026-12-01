@@ -68,7 +68,8 @@ Prihlasovanie
     základné nástroje na prácu so súbormi (grafický prehliadač
     súborov, príkazy príkazového riadku), editor Kate (prípadne vim,
     nano), kompilátor g++, spúšťanie programov na príkazovom riadku,
-    valgrind, prípadne aj debugger gdb.    
+    valgrind, prípadne aj debugger gdb. Je povolené používať aj editor VS Code,
+    ale nebude mať žiadne pluginy ani podporu umelej inteligencie.
   - Môžete použiť pero alebo ceruzku na robenie poznámok (odporúčame).
   - Prineste si aj preukaz študenta.
   - Zakázané sú akékoľvek ďalšie pomôcky (mobily a elektronické

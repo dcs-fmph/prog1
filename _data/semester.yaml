@@ -88,7 +88,7 @@ weeks:
     content: 'Binárne stromy, aritmetické výrazy'
     items: 
       - {display: 1, type: notes, file: P20, name: 'Prednáška 20'}
-      - {display: 0, type: notes, file: P21, name: 'Prednáška 21'}
+      - {display: 1, type: notes, file: P21, name: 'Prednáška 21'}
       - {display: 1, type: text, name: 'Cvičenia 11'}
       - {display: 1, type: notes, file: Test2, name: 'Druhý test'}
       

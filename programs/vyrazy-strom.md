@@ -5,11 +5,18 @@ title: Program vyrazy-strom.cpp
 [Súbor na stiahnutie](./vyrazy-strom.cpp)
 
 ```cpp
+/** Program s aritmetickými výrazmi a stromami z prednášky 21.
+ *
+ * Program načíta z konzoly výraz v postfixovom tvare,
+ * konvertuje ho na binárny strom, vypočíta jeho hodnotu
+ * a vypíše ho v inorder, preorder a postorder poradí.
+ */
 #include <cstdio>
 #include <cctype>
 #include <cassert>
 #include <cstring>
 #include <stack>
+#include <vector>
 
 struct token {
     char op;      // operátor alebo medzera
@@ -46,10 +53,9 @@ treeNode *createNum(double val) {
     return v;
 }
 
-/** Funkcia konvertuje výraz v postfixovom tvare na strom */
-treeNode *postfixToTree(char *str) {
-    // zásobník, do ktorého ukladáme korene podstromov
-    std::stack<treeNode *> treeStack;
+/** Funkcia konvertuje výraz z reťazca na postupnosť tokenov. */
+void tokenize(char *str, std::vector<token> &tokens) {
+    tokens.clear();  // inicializujeme prázdnu postupnosť
 
     int strPos = 0;  // pozícia v rámci reťazca
     while (str[strPos] != 0) {  // kým nie sme na konci str
@@ -62,31 +68,54 @@ treeNode *postfixToTree(char *str) {
             // načítame toto číslo pomocou sscanf,
             // do skip uložíme počet znakov čísla
             std::sscanf(&(str[strPos]), "%lf%n", &val, &skip);
+            // vytvoríme a uložíme token
+            token newToken = {' ', val};
+            tokens.push_back(newToken);
             // preskočíme všetky znaky čísla
             strPos += skip;
-
-            // vytvoríme list a uložíme na zásobník
-            treeStack.push(createNum(val));
         } else {
-            // spracovanie operátora
-            assert(strchr("+-/*", str[strPos]) != NULL);
-            treeNode *left, * right;
-            // najskôr vyberieme 2 podstromy zo zásobníka
-            // vytvoríme nový koreň,
-            // ktorý bude ich rodičom a vložíme na zásobník
-            right = treeStack.top();
-            treeStack.pop();
-            left = treeStack.top();
-            treeStack.pop();
-            treeStack.push(createOp(str[strPos], left, right));
+            // spracovanie zátvoriek alebo operátora
+            assert(std::strchr("+-/*()~", str[strPos]) != NULL);
+            // vytvoríme a uložíme token
+            token newToken = {str[strPos], 0};
+            tokens.push_back(newToken);
             strPos++;
         }
     }
+}
+
+/** Funkcia konvertuje výraz v postfixovom tvare na strom */
+treeNode *postfixToTree(const std::vector<token> &tokens) {
+    // zásobník, do ktorého ukladáme korene podstromov
+    std::stack<treeNode *> treeStack;
+
+    for (int i = 0; i < (int)tokens.size(); i++) {
+        // aktuálny token zo vstupu
+        token curToken = tokens[i];
+
+        if (curToken.op == ' ') {
+            // ak máme číslo: vytvoríme list a uložíme na zásobník
+            treeStack.push(createNum(curToken.val));
+        } else {
+            // spracovanie operátora
+            // najskôr vyberieme 2 podstromy zo zásobníka
+            treeNode *right = treeStack.top();
+            treeStack.pop();
+            treeNode *left = treeStack.top();
+            treeStack.pop();
+            // vytvoríme nový koreň,
+            // ktorý bude ich rodičom a vložíme na zásobník
+            treeStack.push(createOp(curToken.op, left, right));
+        }
+    }
+
     // zo zásobníka vyberieme výsledný strom
     treeNode *result = treeStack.top();
     treeStack.pop();
+
     // skontrolujeme, že zásobník je prázdny
     assert(treeStack.empty());
+
     return result;
 }
 
@@ -162,8 +191,11 @@ void printPostorder(treeNode *root) {
 int main() {
     // načítame postfixový výraz do reťazca
     const int maxLine = 100;
-    char postfix[maxLine];
-    std::fgets(postfix, maxLine, stdin);
+    char expression[maxLine];
+    std::fgets(expression, maxLine, stdin);
+    // tokenizujeme výraz
+    std::vector<token> postfix;
+    tokenize(expression, postfix);
     // výraz konvertujeme na strom
     treeNode *root = postfixToTree(postfix);
     // spočítame hodnotu výrazu
