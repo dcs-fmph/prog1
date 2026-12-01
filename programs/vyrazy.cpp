@@ -81,7 +81,7 @@ void tokenize(char *str, std::vector<token> &tokens) {
  * aplikuje na nich operátor op a výsledok uloží na zásobník. */
 void processOp(std::stack<double> &numberStack, char op) {
     if (op == '~') {
-        // unarny operátor, budeme vyberať iba 1 číslo
+        // unárny operátor, budeme vyberať iba 1 číslo
         double num = numberStack.top();
         numberStack.pop();
         numberStack.push(-num);
@@ -106,7 +106,7 @@ void processOp(std::stack<double> &numberStack, char op) {
         case '/':
             result = numLeft / numRight;
             break;
-        default: // iné operátory nepovoľujeme.
+        default: // iné operátory nepovoľujeme
             assert(false);
         }
 
