@@ -161,12 +161,11 @@ void infixToPostfix(const std::vector<token> &infix,
 
     // vytvoríme zásobník operátorov a na spodok dáme #
     std::stack<char> opStack;
-    token curToken = {'#', 0};
-    opStack.push(curToken.op);
+    opStack.push('#');
 
     for (int i = 0; i < (int)infix.size(); i++) {
         // aktuálny token zo vstupu
-        curToken = infix[i];
+        token curToken = infix[i];
         if (curToken.op == ' ') {
             // čísla rovno skopírujeme do výstupu
             postfix.push_back(curToken);
