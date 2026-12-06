@@ -8,7 +8,7 @@ title: Druhý semestrálny test
 {% if true %}
 ## Pravidlá
 
-  - Druhý semestrálny test sa bude konať v pondelok **7.12. o 14:50** v
+  - Druhý semestrálny test sa bude konať v pondelok **7.12. o 15:00** v
     posluchárni F2 v trvaní 45 minút.
   - Z obidvoch testov spolu treba získať aspoň 50% bodov, inak známka
     Fx.
@@ -75,7 +75,7 @@ Na teste nebude:
 - Práca so súbormi, funkcie ako `getc`, `fgets` a pod.
 - Knižnica `SVGdraw` a fraktály
 - Knižnice z C++ ako `vector`, `string`, `algorithm`, `iostream` (použitie `cin`, `cout`)
-- Funkcie `malloc` a `free` môžete použiť vo vašom kóde, ale postačí ak si zapamätáte prácu s `new`, `delete`, `delete[]`
+- Funkcie `malloc` a `free` môžete použiť vo vašom kóde, ale postačí, ak si zapamätáte prácu s `new`, `delete`, `delete[]`
 
 
 Môžete si pozrieť aj [ukážkový test pre
