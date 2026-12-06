@@ -95,7 +95,7 @@ weeks:
   - date: '7.-13.12.'
     content: 'Binárne vyhľadávacie stromy, prefixové stromy, informácie ku skúške, zhrnutie'
     items: 
-      - {display: 0, type: notes, file: P22, name: 'Prednáška 22'}
+      - {display: 1, type: notes, file: P22, name: 'Prednáška 22'}
       - {display: 0, type: notes, file: P23, name: 'Prednáška 23'}
       - {display: 0, type: text, name: 'Cvičenia 12'}
       - {display: 0, type: notes, file: Skuska, name: 'Skúška'}
