@@ -29,7 +29,7 @@ Prihlasovanie
   - Prihlasovanie je v AIS2/Votr otvorené od pondelka 30.11. 19:00
   - Na termín sa prihlasujte / odhlasujte najneskôr 24 hodín pred
     začiatkom termínu.
-  - Na skúšku môžete ísť iba ak ste úspešne absolvovali semestrálny test
+  - Na skúšku môžete ísť, iba ak ste úspešne absolvovali semestrálny test
     aspoň na 50% bodov.
   - Celkovo budú iba uvedené štyri termíny. Každý sa môže zúčastniť na
     najviac troch z nich.
@@ -133,7 +133,7 @@ Aby ste mali šancu úspešne ukončiť predmet, **aspoň jeden z príkladov
 vám musí prejsť všetky testy na testovači**
 
   - Túto podmienku nebudeme považovať za splnenú, ak váš program nerieši
-    zadanú úlohu (t.j. jeho myšlienka nie je v zásade správna).
+    zadanú úlohu (jeho myšlienka nie je v zásade správna).
   - Podmienku však považujeme za splnenú, ak váš program prejde všetky
     vstupy, má v zásade správnu myšlienku, ale nedostane plný počet
     bodov napríklad kvôli chýbajúcemu uvoľneniu pamäte, statickým

@@ -23,8 +23,10 @@ title: Valgrind
     veci v pamäti, vypíše nám o tom správu.
   - Aby boli tieto správy zrozumiteľnejšie (obsahovali čísla riadkov),
     lepšie je skompilovať program s prepínačom `-g`
-  - Napíšete teda príkaz typu
-      - `gcc -g -Wall prog.c -o prog`
+  - Použitete teda príkaz typu
+      - `gcc -g -Wall prog.c -o prog` (pre jazyk C)
+      - `g++ -g -Wall prog.cpp -o prog` (pre jazyk C++)
+
 
 ## Ukážky chýb a výsledok z valgrind
 
