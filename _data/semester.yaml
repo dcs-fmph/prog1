@@ -96,10 +96,10 @@ weeks:
     content: 'Binárne vyhľadávacie stromy, prefixové stromy, informácie ku skúške, zhrnutie'
     items: 
       - {display: 1, type: notes, file: P22, name: 'Prednáška 22'}
-      - {display: 0, type: notes, file: P23, name: 'Prednáška 23'}
-      - {display: 0, type: text, name: 'Cvičenia 12'}
-      - {display: 0, type: notes, file: Skuska, name: 'Skúška'}
-      - {display: 0, type: file, file: Skuskove.pdf, name: 'Rady k skúškovému obdobiu'}
+      - {display: 1, type: notes, file: P23, name: 'Prednáška 23'}
+      - {display: 1, type: text, name: 'Cvičenia 12'}
+      - {display: 1, type: notes, file: Skuska, name: 'Skúška'}
+      - {display: 1, type: file, file: Skuskove.pdf, name: 'Rady k skúškovému obdobiu'}
       
   - date: '14.-20.12.'
     content: 'Nepreberané črty C a C++'
