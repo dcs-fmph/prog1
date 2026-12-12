@@ -1,5 +1,6 @@
-/* Program Shift-Or (bitový algoritmus na vyhľadávanie vzorky v texte)
- * z prednášky P24. */
+/* Program Shift-Or,
+ * bitový algoritmus na vyhľadávanie vzorky v texte,
+ * z prednášky 24. */
 
 #include <iostream>
 #include <string>
@@ -27,7 +28,7 @@ int main() {
             masks[c] = 0;
         }
         // pridáme bit na pozíciu i v maske pre znak c
-        masks[c] |= 1u << (i);
+        masks[c] |= 1u << i;
     }
 
     // počiatočný stav je 0
@@ -49,8 +50,8 @@ int main() {
 
         // vypíšeme stav po spracovaní aktuálneho znaku
         // binárny tvar sa vypíše pomocou triedy std::bitset
-        std::cout << "State after processing character '" << text[i]
-                  << "' at index " << i << ":\n  "
+        std::cout << "State after processing character '"
+                  << text[i] << "' at index " << i << ":\n  "
                   << std::bitset<32>(state) << std::endl;
 
         // ak v stave je nastavený bit pre posledný znak vzorky,
