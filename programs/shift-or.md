@@ -6,7 +6,7 @@ title: Program shift-or.cpp
 
 ```cpp
 /* Program Shift-Or (bitový algoritmus na vyhľadávanie vzorky v texte)
-* z prednášky P24. */
+ * z prednášky P24. */
 
 #include <iostream>
 #include <string>
@@ -68,4 +68,5 @@ int main() {
                       << std::endl;
         }
     }
-}```
+}
+```
