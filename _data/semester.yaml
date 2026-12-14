@@ -104,5 +104,5 @@ weeks:
   - date: '14.-20.12.'
     content: 'Nepreberané črty C a C++'
     items: 
-      - {display: 0, type: notes, file: P24, name: 'Prednáška 24'}
-      - {display: 0, type: text, name: 'Cvičenia 13'}
+      - {display: 1, type: notes, file: P24, name: 'Prednáška 24'}
+      - {display: 1, type: text, name: 'Cvičenia 13'}
