@@ -47,10 +47,8 @@ Zobrazovanie terminálu
 - Kliknite do okna terminálu a môžete písať príkazy
 - Príkaz `ls` vypíše zoznam súborov v aktuálnom priečinku, mali by ste vidieť okrem iného `program.c`
 - Spustite kompilátor
-  `gcc -Wall program.c -o program`
-{% if true %}
-- Pre C++ programy namiesto toho spustite `g++ -Wall program.c -o program`
-{% endif %}
+  `gcc -Wall program.c -o program` {% if true %}
+- Pre C++ programy namiesto toho spustite `g++ -Wall program.cpp -o program` {% endif %}
 - Ak kompilátor vypísal chybu alebo varovanie, pokúste sa ju pochopiť a opraviť, potom spustite kompilátor znovu
 - Ak kompilátor nevypísal nič, zrejme úspešne vytvoril spustiteľný súbor `program`
 - Svoj program môžete spustiť takto:
