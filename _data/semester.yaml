@@ -66,6 +66,7 @@ weeks:
       - {display: 1, type: notes, file: P14, name: 'Prednáška 14'}
       - {display: 1, type: notes, file: P15, name: 'Prednáška 15'}
       - {display: 1, type: text, name: 'Cvičenia 8'}
+      - {display: 1, type: notes, file: Valgrind, name: 'Valgrind'}
       
   # utorok volno 
   - date: '16.-22.11.'

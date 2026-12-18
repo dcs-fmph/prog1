@@ -82,3 +82,4 @@ Please enter the first number: Please enter the second number: 10+3=13
 
   - Vaše programy kompilujeme pomocou gcc 11.4.0 s nastaveniami `gcc
     -static -std=gnu17 -O2 -Wall -Wextra -lm`
+  - Programy v C++ v druhej polovici semestra kompilujeme pomocou gcc 11.4.0 s nastaveniami `g++ -static -std=gnu++17 -O2 -Wall -Wextra`
